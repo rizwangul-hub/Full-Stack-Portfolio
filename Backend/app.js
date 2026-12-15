@@ -128,8 +128,8 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5001;
 
-// Only start listener in local development, not on Vercel
-if (process.env.NODE_ENV !== "production") {
+// Start a listener everywhere except Vercel serverless (Render, local, etc.)
+if (!process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`🚀 Backend server is running on port ${PORT}`);
   });
